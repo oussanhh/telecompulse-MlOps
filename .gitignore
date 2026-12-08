@@ -21,15 +21,22 @@ ENV/
 .env
 !.env.example
 
-# Data files (tracked by DVC, not Git)
-data/raw/
-data/interim/
-data/processed/
-data/external/
-!data/raw/.gitkeep
-!data/interim/.gitkeep
-!data/processed/.gitkeep
-!data/external/.gitkeep
+# Data files — binaries excluded from Git, tracked by DVC
+# DVC .dvc pointer files ARE committed (they are small text files)
+data/raw/*.xlsx
+data/raw/*.xls
+data/raw/*.csv
+data/interim/*.xlsx
+data/interim/*.xls
+data/interim/*.csv
+data/interim/*.parquet
+data/processed/*.xlsx
+data/processed/*.xls
+data/processed/*.csv
+data/processed/*.parquet
+data/external/*.xlsx
+data/external/*.xls
+data/external/*.csv
 
 # MLflow
 mlruns/

@@ -1,0 +1,48 @@
+# TelecomPulse Morocco — Full requirements
+# Python 3.12 — Windows
+
+# ── Data ─────────────────────────────────────────────────
+pandas==2.2.3
+numpy==1.26.4
+openpyxl==3.1.5
+xlrd==2.0.1
+scipy==1.13.1
+
+# ── Visualisation ────────────────────────────────────────
+matplotlib==3.9.4
+seaborn==0.13.2
+
+# ── Machine Learning ─────────────────────────────────────
+scikit-learn==1.5.2
+xgboost==2.1.4
+flaml==2.3.4
+
+# ── MLflow ───────────────────────────────────────────────
+mlflow==2.16.2
+
+# ── DVC ──────────────────────────────────────────────────
+dvc==3.55.2
+
+# ── Explainability ───────────────────────────────────────
+shap==0.46.0
+lime==0.2.0.1
+
+# ── API ──────────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.4
+pydantic-settings==2.3.4
+python-multipart==0.0.9
+
+# ── Orchestration ────────────────────────────────────────
+prefect==3.1.15
+
+# ── Utils ────────────────────────────────────────────────
+requests==2.32.3
+python-dotenv==1.0.1
+tabulate==0.9.0
+jinja2==3.1.6
+httpx==0.27.2
+pytest==8.3.3
+pytest-cov==5.0.0
+statsmodels==0.14.4

@@ -1,0 +1,5 @@
+outs:
+- md5: d2895c2fc448b57c9fe8588e820861b4
+  size: 11961
+  hash: md5
+  path: usage_moyen.xlsx

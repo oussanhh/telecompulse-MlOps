@@ -1,0 +1,74 @@
+# TelecomPulse Morocco — Pipeline parameters
+# All tunable values live here; code reads them, never hardcodes them.
+
+data:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  reports_dir: data/reports
+
+preprocessing:
+  # Période d'alignement commune pour le dataset fusionné
+  align_start: "T1-2006"
+  align_end: "T3-2026"
+  # Période minimale pour les modèles (intersection avec plaintes)
+  model_start: "T1-2019"
+
+targets:
+  - name: parc_internet
+    file: parc_internet.xlsx
+    column: Q          # Parc Internet global (milliers)
+    unit: "milliers d'abonnés"
+    description: "Parc Internet total (toutes technologies)"
+  - name: parc_mobile
+    file: parc_mobile.xlsx
+    column: L          # Parc mobile global (milliers)
+    unit: "milliers d'abonnés"
+    description: "Parc téléphonie mobile total"
+  - name: plaintes_particuliers
+    file: plaintes.xlsx
+    column: A          # Plaintes — Particuliers
+    unit: "nombre de plaintes"
+    description: "Plaintes des consommateurs particuliers"
+
+split:
+  # Séparation chronologique stricte — pas de mélange aléatoire
+  parc_internet:
+    train_end: "T4-2021"     # ~75% des données
+    val_end:   "T4-2023"     # ~87%
+    # test: T1-2024 → T3-2026
+  parc_mobile:
+    train_end: "T4-2021"
+    val_end:   "T4-2023"
+  plaintes_particuliers:
+    # Après lag features (max lag=8 trim), la série utile commence à T1-2021
+    # 22 usable samples: train=T1-2021→T4-2022(8), val=T1-2023→T4-2024(8), test=T1-2025→(6)
+    train_end: "T4-2022"
+    val_end:   "T4-2024"
+    # test: T1-2025 → T3-2026 (6 points)
+
+forecasting:
+  horizons: [1, 2, 4, 8]    # trimestres
+  primary_horizon: 4         # trimestres (1 an)
+  lag_features: [1, 2, 3, 4, 8]   # lags à générer
+  seasonal_period: 4         # saisonnalité trimestrielle
+
+mlflow:
+  tracking_uri: "sqlite:///mlruns/mlflow.db"
+  artifact_root: "./mlartifacts"
+  experiment_name: "telecompulse-morocco"
+
+models:
+  baselines:
+    - naive_last           # valeur du dernier trimestre
+    - naive_seasonal       # valeur du même trimestre N-1
+    - linear_trend         # régression linéaire sur le temps
+  candidates:
+    - ridge
+    - random_forest
+    - xgboost
+    - flaml_automl
+
+evaluation:
+  metrics: [mae, rmse, mape, smape]
+  primary_metric: mae

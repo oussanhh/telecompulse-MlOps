@@ -1,0 +1,5 @@
+outs:
+- md5: 43693317398b55b5c3a6adc67559b93f
+  size: 11437
+  hash: md5
+  path: arpm_facture.xlsx

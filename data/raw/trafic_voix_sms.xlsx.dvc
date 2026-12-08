@@ -1,0 +1,5 @@
+outs:
+- md5: d45def269b308bbe27c2ed0667604d85
+  size: 12907
+  hash: md5
+  path: trafic_voix_sms.xlsx

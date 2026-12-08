@@ -1,0 +1,5 @@
+outs:
+- md5: 02b3ad69ba8d05d393bdb489d728c7c0
+  size: 11466
+  hash: md5
+  path: plaintes.xlsx

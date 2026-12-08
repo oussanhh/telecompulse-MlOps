@@ -1,0 +1,5 @@
+outs:
+- md5: 35686268bbaa4ac8780d92f7ffcf1ebf
+  size: 10387
+  hash: md5
+  path: indicateurs_qos.xlsx

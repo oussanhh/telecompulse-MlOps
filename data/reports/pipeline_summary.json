@@ -1,0 +1,148 @@
+{
+  "datasets": {
+    "plaintes": {
+      "rows": 31,
+      "cols": 12
+    },
+    "parc_internet": {
+      "rows": 83,
+      "cols": 23
+    },
+    "indicateurs_qos": {
+      "rows": 9,
+      "cols": 9
+    },
+    "parc_mobile": {
+      "rows": 83,
+      "cols": 19
+    },
+    "portabilite_mobile": {
+      "rows": 43,
+      "cols": 7
+    },
+    "trafic_voix_sms": {
+      "rows": 83,
+      "cols": 8
+    },
+    "usage_moyen": {
+      "rows": 66,
+      "cols": 9
+    },
+    "arpm_facture": {
+      "rows": 66,
+      "cols": 7
+    },
+    "telephonie_fixe": {
+      "rows": 83,
+      "cols": 19
+    }
+  },
+  "ml_datasets": {
+    "parc_internet": {
+      "h1": {
+        "total_samples": 74,
+        "train": 56,
+        "val": 8,
+        "test": 10,
+        "train_period": "T1-2008 → T4-2021",
+        "val_period": "T1-2022 → T4-2023",
+        "test_period": "T1-2024 → T2-2026"
+      },
+      "h2": {
+        "total_samples": 73,
+        "train": 56,
+        "val": 8,
+        "test": 9,
+        "train_period": "T1-2008 → T4-2021",
+        "val_period": "T1-2022 → T4-2023",
+        "test_period": "T1-2024 → T1-2026"
+      },
+      "h4": {
+        "total_samples": 71,
+        "train": 56,
+        "val": 8,
+        "test": 7,
+        "train_period": "T1-2008 → T4-2021",
+        "val_period": "T1-2022 → T4-2023",
+        "test_period": "T1-2024 → T3-2025"
+      },
+      "h8": {
+        "total_samples": 67,
+        "train": 56,
+        "val": 8,
+        "test": 3,
+        "train_period": "T1-2008 → T4-2021",
+        "val_period": "T1-2022 → T4-2023",
+        "test_period": "T1-2024 → T3-2024"
+      }
+    },
+    "parc_mobile": {
+      "h1": {
+        "total_samples": 74,
+        "train": 56,
+        "val": 8,
+        "test": 10,
+        "train_period": "T1-2008 → T4-2021",
+        "val_period": "T1-2022 → T4-2023",
+        "test_period": "T1-2024 → T2-2026"
+      },
+      "h2": {
+        "total_samples": 73,
+        "train": 56,
+        "val": 8,
+        "test": 9,
+        "train_period": "T1-2008 → T4-2021",
+        "val_period": "T1-2022 → T4-2023",
+        "test_period": "T1-2024 → T1-2026"
+      },
+      "h4": {
+        "total_samples": 71,
+        "train": 56,
+        "val": 8,
+        "test": 7,
+        "train_period": "T1-2008 → T4-2021",
+        "val_period": "T1-2022 → T4-2023",
+        "test_period": "T1-2024 → T3-2025"
+      },
+      "h8": {
+        "total_samples": 67,
+        "train": 56,
+        "val": 8,
+        "test": 3,
+        "train_period": "T1-2008 → T4-2021",
+        "val_period": "T1-2022 → T4-2023",
+        "test_period": "T1-2024 → T3-2024"
+      }
+    },
+    "plaintes_particuliers": {
+      "h1": {
+        "total_samples": 22,
+        "train": 8,
+        "val": 8,
+        "test": 6,
+        "train_period": "T1-2021 → T4-2022",
+        "val_period": "T1-2023 → T4-2024",
+        "test_period": "T1-2025 → T2-2026"
+      },
+      "h2": {
+        "total_samples": 21,
+        "train": 8,
+        "val": 8,
+        "test": 5,
+        "train_period": "T1-2021 → T4-2022",
+        "val_period": "T1-2023 → T4-2024",
+        "test_period": "T1-2025 → T1-2026"
+      },
+      "h4": {
+        "total_samples": 19,
+        "train": 8,
+        "val": 8,
+        "test": 3,
+        "train_period": "T1-2021 → T4-2022",
+        "val_period": "T1-2023 → T4-2024",
+        "test_period": "T1-2025 → T3-2025"
+      }
+    }
+  },
+  "warnings": []
+}
