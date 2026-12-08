@@ -30,9 +30,19 @@ class Settings(BaseSettings):
     data_reports_path: str = "data/reports"
 
     # MLflow
-    mlflow_tracking_uri: str = f"sqlite:///{PROJECT_ROOT}/mlruns/mlflow.db"
-    mlflow_artifact_root: str = str(PROJECT_ROOT / "mlartifacts")
+    mlflow_tracking_uri: str = "sqlite:///mlruns/mlflow.db"
+    mlflow_artifact_root: str = "mlartifacts"
     mlflow_experiment_name: str = "telecompulse-morocco"
+
+    @property
+    def resolved_mlflow_uri(self) -> str:
+        """Resolve relative sqlite paths against the project root."""
+        prefix = "sqlite:///"
+        if self.mlflow_tracking_uri.startswith(prefix):
+            db_path = self.mlflow_tracking_uri[len(prefix):]
+            if not Path(db_path).is_absolute():
+                return f"sqlite:///{(PROJECT_ROOT / db_path).as_posix()}"
+        return self.mlflow_tracking_uri
 
     # API
     api_v1_prefix: str = "/api/v1"
