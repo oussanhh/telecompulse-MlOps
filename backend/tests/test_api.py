@@ -312,6 +312,190 @@ class TestPredictions:
     def test_explanation_unknown_id_404(self, client):
         r = client.get("/api/v1/predictions/00000000-0000-0000-0000-000000000000/explanation")
         assert r.status_code == 404
+        # Must give a helpful message, not a generic 500
+        detail = r.json().get("detail", "")
+        assert len(detail) > 10, f"404 detail should be informative, got: '{detail}'"
+
+
+class TestRoutePriority:
+    """Verify that /indicators/qos resolves before /indicators/{dataset}."""
+
+    def test_qos_static_wins(self, client):
+        r = client.get("/api/v1/indicators/qos")
+        assert r.status_code == 200
+        body = r.json()
+        # Must return QoS structure, not a dataset named 'qos'
+        assert "n_observations" in body
+        assert body["n_observations"] == 9
+        assert "granularity" in body
+
+    def test_dataset_dynamic_still_works(self, client):
+        r = client.get("/api/v1/indicators/parc_internet")
+        assert r.status_code == 200
+        body = r.json()
+        assert body["dataset"] == "parc_internet"
+        assert body["n_points"] > 50
+
+    def test_qos_disclaimer(self, client):
+        r = client.get("/api/v1/indicators/qos")
+        body = r.json()
+        assert "descriptif" in body["usage"], (
+            f"QoS endpoint must state descriptive-only usage, got: {body['usage']}"
+        )
+        assert body["n_observations"] == 9  # never modelled, 9 annual points
+
+
+class TestReliabilityNotes:
+    """Verify that unreliable horizons are flagged in every forecast response."""
+
+    def test_h8_flagged_in_response(self, client):
+        r = client.post(
+            "/api/v1/forecast",
+            json={"target": "parc_internet", "horizons": [8]},
+        )
+        assert r.status_code == 200
+        note = r.json()["reliability_note"]
+        assert "3 points" in note or "Fiabilité limitée" in note
+
+    def test_plaintes_short_series_always_noted(self, client):
+        for h in [1, 2, 4]:
+            r = client.post(
+                "/api/v1/forecast",
+                json={"target": "plaintes_particuliers", "horizons": [h]},
+            )
+            assert r.status_code == 200
+            note = r.json()["reliability_note"]
+            assert "incertitude" in note.lower() or "courte" in note.lower(), (
+                f"h{h}: short series not flagged: {note}"
+            )
+
+    def test_plaintes_h8_refused(self, client):
+        r = client.post(
+            "/api/v1/forecast",
+            json={"target": "plaintes_particuliers", "horizons": [8]},
+        )
+        assert r.status_code == 404
+        # Detail must explain why
+        assert len(r.json().get("detail", "")) > 10
+
+
+class TestFeatureParity:
+    """Verify anchor features match the real series values (not just shape)."""
+
+    def test_lag1_equals_last_observed(self, client):
+        """y_lag_1 at anchor must equal the last value in the series."""
+        from app.ml.model_loader import build_anchor_row, get_tidy_series, TARGET_SOURCES
+        for target in ["parc_internet", "parc_mobile"]:
+            anchor = build_anchor_row(target)
+            if anchor is None:
+                pytest.skip(f"build_anchor_row returned None for {target}")
+            anchor.pop("_periode")
+            tidy = get_tidy_series(target)
+            src_col = TARGET_SOURCES[target]["column"]
+            expected_lag1 = float(tidy[src_col].iloc[-2])  # second-to-last = lag 1
+            built_lag1 = float(anchor["y_lag_1"])
+            assert abs(built_lag1 - expected_lag1) < 1e-9, (
+                f"{target} y_lag_1: anchor={built_lag1}, series[-2]={expected_lag1}"
+            )
+
+    def test_anchor_period_is_latest(self, client):
+        """The anchor period must be the most recent quarterly observation."""
+        from app.ml.model_loader import build_anchor_row, get_tidy_series
+        for target in ["parc_internet", "parc_mobile", "plaintes_particuliers"]:
+            anchor = build_anchor_row(target)
+            if anchor is None:
+                pytest.skip(f"build_anchor_row returned None for {target}")
+            periode = anchor.pop("_periode")
+            tidy = get_tidy_series(target)
+            assert periode == tidy["periode"].iloc[-1], (
+                f"{target}: anchor_period={periode}, latest={tidy['periode'].iloc[-1]}"
+            )
+
+    def test_forecast_matches_direct_model_all_targets(self, client):
+        """API forecast must equal direct model.predict(anchor) for all targets."""
+        import pandas as pd
+        from app.ml.model_loader import build_anchor_row, load_model, model_feature_names, FULL_FEATURES
+        for target, horizons in [
+            ("parc_internet", [1, 4]),
+            ("parc_mobile", [1, 4]),
+            ("plaintes_particuliers", [1]),
+        ]:
+            anchor = build_anchor_row(target)
+            if anchor is None:
+                continue
+            anchor.pop("_periode")
+            for h in horizons:
+                entry = load_model(target, h)
+                if entry is None:
+                    continue
+                model, _, _ = entry
+                needed = model_feature_names(model, FULL_FEATURES)
+                X = pd.DataFrame([{f: anchor[f] for f in needed}], columns=needed)
+                direct = float(model.predict(X)[0])
+                r = client.post(
+                    "/api/v1/forecast",
+                    json={"target": target, "horizons": [h]},
+                )
+                api_pred = r.json()["forecasts"][0]["prediction"]
+                assert abs(api_pred - direct) < 1e-6, (
+                    f"{target} h{h}: api={api_pred:.4f}, direct={direct:.4f}"
+                )
+
+
+class TestErrorHandling:
+    """Explicit and informative error responses for all failure modes."""
+
+    def test_unknown_target_forecast(self, client):
+        r = client.post("/api/v1/forecast", json={"target": "voix_sms", "horizons": [1]})
+        assert r.status_code == 422
+        assert "voix_sms" in str(r.json()) or "target" in str(r.json()).lower()
+
+    def test_horizon_above_8(self, client):
+        r = client.post("/api/v1/forecast", json={"target": "parc_internet", "horizons": [16]})
+        assert r.status_code == 422
+
+    def test_horizon_zero(self, client):
+        r = client.post("/api/v1/forecast", json={"target": "parc_internet", "horizons": [0]})
+        assert r.status_code == 422
+
+    def test_missing_features_explains_which(self, client):
+        r = client.post("/api/v1/predictions", json={
+            "target": "parc_internet",
+            "horizon": 1,
+            "features": {"t": 106.0},  # ridge expects 10 features
+        })
+        assert r.status_code == 422
+        detail = r.json().get("detail", "")
+        assert "manquantes" in detail or "features" in detail.lower(), (
+            f"422 should list missing features, got: {detail}"
+        )
+
+    def test_unknown_model_version_404(self, client):
+        r = client.get("/api/v1/models/telecompulse-parc_internet-h1/versions/9999")
+        assert r.status_code == 404
+
+    def test_unknown_indicator_404(self, client):
+        r = client.get("/api/v1/indicators/does_not_exist")
+        assert r.status_code == 404
+
+    def test_health_mlflow_field(self, client):
+        r = client.get("/health")
+        body = r.json()
+        assert "mlflow_registry" in body
+        assert body["mlflow_registry"] in ("reachable", "unreachable")
+
+    def test_models_expose_selected_model_tag(self, client):
+        r = client.get("/api/v1/models")
+        models = r.json()["models"]
+        for m in models:
+            assert m.get("selected_model") is not None, (
+                f"Model {m['name']} missing selected_model tag"
+            )
+        # Verify specific selection decisions from Phase 3
+        h4_internet = next(m for m in models if m["name"] == "telecompulse-parc_internet-h4")
+        assert h4_internet["selected_model"] == "linear_trend"
+        h2_internet = next(m for m in models if m["name"] == "telecompulse-parc_internet-h2")
+        assert h2_internet["selected_model"] == "ridge"
 
 
 class TestOpenAPI:
@@ -337,3 +521,4 @@ class TestOpenAPI:
             "/api/v1/predictions/{prediction_id}/explanation",
         ]:
             assert expected in paths, f"Missing path in OpenAPI: {expected}"
+

@@ -8,6 +8,7 @@ class ModelInfo(BaseModel):
     name: str
     version: Optional[str] = None
     stage: Optional[str] = None
+    selected_model: Optional[str] = None
     description: Optional[str] = None
     creation_timestamp: Optional[str] = None
     last_updated_timestamp: Optional[str] = None

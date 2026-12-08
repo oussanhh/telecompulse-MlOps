@@ -46,12 +46,14 @@ class MLflowService:
         models: List[dict] = []
         try:
             for rm in self.client.search_registered_models():
-                latest_versions = self.client.get_latest_versions(rm.name)
-                mv = latest_versions[0] if latest_versions else None
+                # Use search_model_versions (get_latest_versions deprecated MLflow 2.9)
+                versions = self.client.search_model_versions(f"name='{rm.name}'")
+                mv = max(versions, key=lambda v: int(v.version)) if versions else None
                 models.append({
                     "name": rm.name,
                     "version": str(mv.version) if mv else None,
                     "stage": mv.current_stage if mv else None,
+                    "selected_model": mv.tags.get("selected_model") if mv else None,
                     "description": rm.description,
                     "creation_timestamp": str(rm.creation_timestamp) if rm.creation_timestamp else None,
                     "last_updated_timestamp": str(rm.last_updated_timestamp) if rm.last_updated_timestamp else None,
