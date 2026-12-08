@@ -1,0 +1,57 @@
+[
+  {
+    "registry_name": "telecompulse-parc_internet-h1",
+    "selected_model": "ridge",
+    "global_shap_ok": true
+  },
+  {
+    "registry_name": "telecompulse-parc_internet-h2",
+    "selected_model": "ridge",
+    "global_shap_ok": true
+  },
+  {
+    "registry_name": "telecompulse-parc_internet-h4",
+    "selected_model": "linear_trend",
+    "global_shap_ok": true
+  },
+  {
+    "registry_name": "telecompulse-parc_internet-h8",
+    "selected_model": "linear_trend",
+    "global_shap_ok": true
+  },
+  {
+    "registry_name": "telecompulse-parc_mobile-h1",
+    "selected_model": "ridge",
+    "global_shap_ok": true
+  },
+  {
+    "registry_name": "telecompulse-parc_mobile-h2",
+    "selected_model": "ridge",
+    "global_shap_ok": true
+  },
+  {
+    "registry_name": "telecompulse-parc_mobile-h4",
+    "selected_model": "linear_trend",
+    "global_shap_ok": true
+  },
+  {
+    "registry_name": "telecompulse-parc_mobile-h8",
+    "selected_model": "ridge",
+    "global_shap_ok": true
+  },
+  {
+    "registry_name": "telecompulse-plaintes_particuliers-h1",
+    "selected_model": "flaml",
+    "global_shap_ok": true
+  },
+  {
+    "registry_name": "telecompulse-plaintes_particuliers-h2",
+    "selected_model": "random_forest",
+    "global_shap_ok": true
+  },
+  {
+    "registry_name": "telecompulse-plaintes_particuliers-h4",
+    "selected_model": "xgboost",
+    "global_shap_ok": true
+  }
+]

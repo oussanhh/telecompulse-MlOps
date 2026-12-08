@@ -1,0 +1,155 @@
+{
+  "target": "plaintes_particuliers",
+  "horizon": 1,
+  "model": "flaml",
+  "disclaimer": "SHAP/LIME attributions describe which inputs the model relied on. They are statistical associations, NOT causal effects.",
+  "global_shap": {
+    "explainer_kind": "tree",
+    "n_explained": 6,
+    "features": [
+      "y_lag_1",
+      "y_lag_2",
+      "y_lag_3",
+      "y_lag_4",
+      "y_lag_8",
+      "t",
+      "t_norm",
+      "q2",
+      "q3",
+      "q4",
+      "annee",
+      "trimestre"
+    ],
+    "importance": {
+      "y_lag_2": 52.270833333333336,
+      "t_norm": 44.2421875,
+      "t": 40.73598710317461,
+      "q3": 5.78720238095238,
+      "y_lag_3": 1.7604166666666676,
+      "y_lag_8": 0.9479166666666664,
+      "trimestre": 0.0,
+      "annee": 0.0,
+      "q4": 0.0,
+      "q2": 0.0,
+      "y_lag_4": 0.0,
+      "y_lag_1": 0.0
+    },
+    "raw_shap_abs_mean": [
+      0.0,
+      52.270833333333336,
+      1.7604166666666676,
+      0.0,
+      0.9479166666666664,
+      40.73598710317461,
+      44.2421875,
+      0.0,
+      5.78720238095238,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "local_shap": {
+    "base_value": 162.53125,
+    "predictions": [
+      296.3333333333333,
+      296.3333333333333,
+      296.3333333333333
+    ],
+    "rows": [
+      {
+        "index": 0,
+        "contributions": {
+          "y_lag_2": 52.270833333333336,
+          "t_norm": 45.0,
+          "t": 40.68005952380953,
+          "q3": -3.3363095238095233,
+          "y_lag_3": -1.7604166666666674,
+          "y_lag_8": 0.9479166666666665,
+          "y_lag_1": 0.0,
+          "y_lag_4": 0.0,
+          "q2": 0.0,
+          "q4": 0.0,
+          "annee": 0.0,
+          "trimestre": 0.0
+        }
+      },
+      {
+        "index": 1,
+        "contributions": {
+          "y_lag_2": 52.270833333333336,
+          "t_norm": 45.0,
+          "t": 40.68005952380953,
+          "q3": -3.3363095238095233,
+          "y_lag_3": -1.7604166666666674,
+          "y_lag_8": 0.9479166666666665,
+          "y_lag_1": 0.0,
+          "y_lag_4": 0.0,
+          "q2": 0.0,
+          "q4": 0.0,
+          "annee": 0.0,
+          "trimestre": 0.0
+        }
+      },
+      {
+        "index": 2,
+        "contributions": {
+          "y_lag_2": 52.270833333333336,
+          "t_norm": 45.0,
+          "t": 40.68005952380953,
+          "q3": -3.3363095238095233,
+          "y_lag_3": -1.7604166666666674,
+          "y_lag_8": 0.9479166666666665,
+          "y_lag_1": 0.0,
+          "y_lag_4": 0.0,
+          "q2": 0.0,
+          "q4": 0.0,
+          "annee": 0.0,
+          "trimestre": 0.0
+        }
+      }
+    ],
+    "periods": [
+      "T4-2025",
+      "T1-2026",
+      "T2-2026"
+    ]
+  },
+  "local_lime": {
+    "prediction": 296.33333333333337,
+    "lime_weights": [
+      {
+        "feature": "annee",
+        "weight": 2.001959922894768e-66,
+        "sign": "+"
+      },
+      {
+        "feature": "t",
+        "weight": 1.6193369798622798e-66,
+        "sign": "+"
+      },
+      {
+        "feature": "t_norm",
+        "weight": 1.5640240874254722e-66,
+        "sign": "+"
+      },
+      {
+        "feature": "y_lag_8",
+        "weight": 1.3961164684933072e-66,
+        "sign": "+"
+      },
+      {
+        "feature": "q2",
+        "weight": 3.039103246399224e-67,
+        "sign": "+"
+      },
+      {
+        "feature": "q4",
+        "weight": -6.750011327854132e-68,
+        "sign": "-"
+      }
+    ],
+    "note": "LIME surrogate local weights — correlation, not causation",
+    "period": "T2-2026"
+  }
+}

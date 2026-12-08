@@ -1,0 +1,64 @@
+{
+  "target": "parc_mobile",
+  "horizon": 4,
+  "model": "linear_trend",
+  "disclaimer": "SHAP/LIME attributions describe which inputs the model relied on. They are statistical associations, NOT causal effects.",
+  "global_shap": {
+    "explainer_kind": "linear",
+    "n_explained": 7,
+    "features": [
+      "t"
+    ],
+    "importance": {
+      "t": 17013.439730006834
+    },
+    "raw_shap_abs_mean": [
+      17013.439730006834
+    ]
+  },
+  "local_shap": {
+    "base_value": 41489.017857142855,
+    "predictions": [
+      58933.17758031442,
+      59363.89757347915,
+      59794.61756664388
+    ],
+    "rows": [
+      {
+        "index": 0,
+        "contributions": {
+          "t": 17444.159723171568
+        }
+      },
+      {
+        "index": 1,
+        "contributions": {
+          "t": 17874.879716336298
+        }
+      },
+      {
+        "index": 2,
+        "contributions": {
+          "t": 18305.599709501028
+        }
+      }
+    ],
+    "periods": [
+      "T1-2025",
+      "T2-2025",
+      "T3-2025"
+    ]
+  },
+  "local_lime": {
+    "prediction": 59794.61756664388,
+    "lime_weights": [
+      {
+        "feature": "t",
+        "weight": 6903.064351090335,
+        "sign": "+"
+      }
+    ],
+    "note": "LIME surrogate local weights — correlation, not causation",
+    "period": "T3-2025"
+  }
+}

@@ -34,6 +34,7 @@ import yaml
 from flaml import AutoML
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import Ridge
+from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from xgboost import XGBRegressor
 
@@ -81,8 +82,16 @@ def extract_xy(
 # ── ML model factory ─────────────────────────────────────────────────────────
 
 def get_ml_models() -> dict[str, Any]:
+    """
+    All models are self-contained: Ridge is wrapped in a Pipeline with its
+    scaler so the registered artifact performs its own preprocessing.
+    Tree models do not need feature scaling.
+    """
     return {
-        "ridge": Ridge(alpha=1.0),
+        "ridge": Pipeline([
+            ("scaler", StandardScaler()),
+            ("ridge", Ridge(alpha=1.0)),
+        ]),
         "random_forest": RandomForestRegressor(
             n_estimators=200, max_depth=6, random_state=42, n_jobs=-1
         ),
@@ -104,10 +113,14 @@ def run_flaml(
 ) -> tuple[Any, dict[str, Any]]:
     """
     Run FLAML AutoML. Returns (best_estimator, flaml_config).
-    time_budget: seconds. Set conservatively — data is small.
+
+    NOTE on learner list (FLAML 2.3.4 fix):
+    'lgbm' must be excluded because lightgbm is not installed in this env,
+    and FLAML's LGBMEstimator silently resolves LGBMRegressor to None,
+    causing "'NoneType' object is not callable" during the search.
+    Available learners verified: xgboost, rf, extra_tree, histgb.
     """
     automl = AutoML()
-    # FLAML requires numpy arrays or pandas DataFrames with reset index
     X_tr = X_train.reset_index(drop=True)
     y_tr = y_train.reset_index(drop=True)
     automl.fit(
@@ -118,20 +131,21 @@ def run_flaml(
         time_budget=time_budget,
         verbose=0,
         seed=42,
+        estimator_list=["rf", "extra_tree", "xgboost", "histgb"],
     )
     config = {
         "best_estimator": automl.best_estimator,
         "best_config": automl.best_config,
         "best_loss": float(automl.best_loss) if automl.best_loss is not None else None,
     }
-    # FLAML stores the fitted sklearn estimator at automl.model.estimator
+    # FLAML wraps the fitted sklearn estimator at automl.model.estimator
     estimator = automl.model.estimator
     if estimator is None:
         raise ValueError("FLAML did not produce a fitted estimator")
     return estimator, config
 
 
-# ── Scaler helper ─────────────────────────────────────────────────────────────
+# ── Scaler helper (kept for external reuse; training now uses Pipelines) ────
 
 def scale_data(
     X_train: pd.DataFrame,
@@ -178,8 +192,9 @@ def train_target(
     X_val,   y_val   = extract_xy(val_df,   avail_features)
     X_test,  y_test  = extract_xy(test_df,  avail_features)
 
-    # Scale features (fit on train only)
-    X_train_s, X_val_s, X_test_s, _ = scale_data(X_train, X_val, X_test)
+    # All models are trained on the same unscaled features.
+    # Ridge embeds its own scaler in a Pipeline; trees need no scaling.
+    X_train_s, X_val_s, X_test_s = X_train, X_val, X_test
 
     logger.info(
         "Data loaded — train=%d, val=%d, test=%d | features=%d",
@@ -187,6 +202,10 @@ def train_target(
     )
 
     results: dict[str, dict] = {}
+    # Feature list used by each model family, logged for later inference
+    import json as _json
+    features_simplified = ["t"]           # linear_trend uses only this
+    features_full = avail_features         # ML models: self-contained (Pipeline)
 
     setup_mlflow()
     exp_id = get_or_create_experiment()
@@ -215,8 +234,18 @@ def train_target(
             test_metrics = compute_all(y_test.values, test_pred)
 
             mlflow.log_params({"model": baseline.name, "horizon": horizon})
+            mlflow.set_tag("features", _json.dumps(features_simplified if baseline.name == "linear_trend" else []))
             mlflow.log_metrics({f"val_{k}": v for k, v in val_metrics.items()})
             mlflow.log_metrics({f"test_{k}": v for k, v in test_metrics.items()})
+
+            # Log the underlying sklearn model for linear_trend so it can be
+            # registered in the Model Registry if selected (user decision:
+            # a simple model beating complex ones is preferred).
+            if baseline.name == "linear_trend":
+                mlflow.sklearn.log_model(
+                    baseline._model, artifact_path="model",
+                    input_example=X_train.head(3)[["t"]],
+                )
 
             results[baseline.name] = {
                 "val": val_metrics, "test": test_metrics,
@@ -254,6 +283,9 @@ def train_target(
             if hasattr(model, "get_params"):
                 mlflow.log_params(model.get_params())
             mlflow.log_params({"model": model_name, "horizon": horizon})
+            mlflow.set_tag("features", _json.dumps(features_full))
+            mlflow.set_tag("preprocessing",
+                          "pipeline(standard_scaler+ridge)" if model_name == "ridge" else "none")
             mlflow.log_metrics({f"val_{k}": v for k, v in val_metrics.items()})
             mlflow.log_metrics({f"test_{k}": v for k, v in test_metrics.items()})
 
@@ -320,6 +352,10 @@ def train_target(
 
 # ── Best model selection and registration ────────────────────────────────────
 
+# Models that can be registered (have a loggable sklearn artifact)
+REGISTERABLE = {"linear_trend", "ridge", "random_forest", "xgboost", "flaml"}
+
+
 def select_and_register_best(
     target_name: str,
     horizon: int,
@@ -327,24 +363,29 @@ def select_and_register_best(
     client: mlflow.MlflowClient,
 ) -> str | None:
     """
-    Select the model with lowest val_MAE (excluding baselines),
-    promote it to staging in MLflow Model Registry.
+    Select the model with lowest val_MAE among ALL registerable models
+    (baselines included — user decision: a simple model that beats complex
+    ones is preferred). naive_last / naive_seasonal are excluded from
+    registration because they carry no learnable artifact; they remain
+    in MLflow runs as comparison benchmarks.
+
+    The selection uses VALIDATION metrics only. The test set is never
+    used for selection.
     Returns the registered model name, or None if registration fails.
     """
     if not results:
         return None
 
-    ml_results = {
+    candidates = {
         k: v for k, v in results.items()
-        if k not in ("naive_last", "naive_seasonal", "linear_trend")
-        and "val" in v
+        if k in REGISTERABLE and "val" in v
     }
-    if not ml_results:
+    if not candidates:
         return None
 
-    best_name = min(ml_results, key=lambda k: ml_results[k]["val"]["mae"])
-    best_val_mae = ml_results[best_name]["val"]["mae"]
-    best_test_mae = ml_results[best_name]["test"]["mae"]
+    best_name = min(candidates, key=lambda k: candidates[k]["val"]["mae"])
+    best_val_mae  = candidates[best_name]["val"]["mae"]
+    best_test_mae = candidates[best_name]["test"]["mae"]
 
     logger.info(
         "Best model for %s h%d: %s (val_MAE=%.2f, test_MAE=%.2f)",
@@ -372,8 +413,22 @@ def select_and_register_best(
     registered_name = f"telecompulse-{target_name}-h{horizon}"
 
     try:
-        mlflow.register_model(model_uri=model_uri, name=registered_name)
-        logger.info("Registered model: %s", registered_name)
+        mv = mlflow.register_model(model_uri=model_uri, name=registered_name)
+        # Annotate the version with the selected model identity
+        client.set_model_version_tag(
+            name=registered_name,
+            version=str(mv.version),
+            key="selected_model",
+            value=best_name,
+        )
+        client.set_model_version_tag(
+            name=registered_name,
+            version=str(mv.version),
+            key="selection_criterion",
+            value="val_mae_all_registerable",
+        )
+        logger.info("Registered model: %s v%s (selected=%s)",
+                    registered_name, mv.version, best_name)
     except Exception as exc:
         logger.warning("Model registration failed: %s", exc)
 
@@ -396,7 +451,7 @@ def run_training(params_path: Path | None = None) -> dict:
     targets = [t["name"] for t in params["targets"]]
     horizons = params["forecasting"]["horizons"]
     extra_params = {
-        "flaml_time_budget_seconds": 60,
+        "flaml_time_budget_seconds": 30,
     }
 
     setup_mlflow()

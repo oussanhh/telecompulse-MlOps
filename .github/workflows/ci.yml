@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python -m pytest backend/tests/ -v --tb=short
+        # Note: tests requiring raw data (parser, processed files) are
+        # auto-skipped in CI because raw XLSX are tracked by DVC, not Git,
+        # and no DVC remote is configured. Unit tests for metrics,
+        # baselines and pipeline logic always run.
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-output
+          path: .pytest_cache/
+          if-no-files-found: ignore

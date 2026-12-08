@@ -1,0 +1,64 @@
+{
+  "target": "parc_internet",
+  "horizon": 8,
+  "model": "linear_trend",
+  "disclaimer": "SHAP/LIME attributions describe which inputs the model relied on. They are statistical associations, NOT causal effects.",
+  "global_shap": {
+    "explainer_kind": "linear",
+    "n_explained": 3,
+    "features": [
+      "t"
+    ],
+    "importance": {
+      "t": 27868.626397812714
+    },
+    "raw_shap_abs_mean": [
+      27868.626397812714
+    ]
+  },
+  "local_shap": {
+    "base_value": 17802.676750000002,
+    "predictions": [
+      44928.139777204386,
+      45671.30314781272,
+      46414.46651842106
+    ],
+    "rows": [
+      {
+        "index": 0,
+        "contributions": {
+          "t": 27125.463027204376
+        }
+      },
+      {
+        "index": 1,
+        "contributions": {
+          "t": 27868.626397812714
+        }
+      },
+      {
+        "index": 2,
+        "contributions": {
+          "t": 28611.789768421055
+        }
+      }
+    ],
+    "periods": [
+      "T1-2024",
+      "T2-2024",
+      "T3-2024"
+    ]
+  },
+  "local_lime": {
+    "prediction": 46414.46651842106,
+    "lime_weights": [
+      {
+        "feature": "t",
+        "weight": 11943.1014858579,
+        "sign": "+"
+      }
+    ],
+    "note": "LIME surrogate local weights — correlation, not causation",
+    "period": "T3-2024"
+  }
+}
