@@ -7,7 +7,8 @@ on:
     branches: [master, main]
 
 jobs:
-  tests:
+  backend-tests:
+    name: Backend Tests (Python 3.12)
     runs-on: windows-latest
     steps:
       - name: Checkout
@@ -24,19 +25,46 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run unit tests
+      - name: Run backend test suite (report executed vs DVC-skipped tests)
         env:
           PYTHONIOENCODING: utf-8
-        run: python -m pytest backend/tests/ -v --tb=short
-        # Note: tests requiring raw data (parser, processed files) are
-        # auto-skipped in CI because raw XLSX are tracked by DVC, not Git,
-        # and no DVC remote is configured. Unit tests for metrics,
-        # baselines and pipeline logic always run.
+        run: python -m pytest backend/tests/ -v --tb=short -rs
+        # Note: No DVC remote is configured; tests requiring raw/processed ANRT
+        # files or mlruns/mlflow.db (test_parser, test_pipeline, test_api, and
+        # real docs/MODEL_CARD_*.md checks) skip explicitly with -rs, while unit,
+        # baseline, metrics, explainability, model-card fixture, and backup/restore
+        # tests always execute.
 
-      - name: Upload test results
+      - name: Upload pytest cache
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: pytest-output
           path: .pytest_cache/
           if-no-files-found: ignore
+
+  frontend-tests:
+    name: Frontend Tests & Build (Node 20)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/web
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/web/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run Vitest suite
+        run: npm test
+
+      - name: Build production bundle (Vite)
+        run: npm run build

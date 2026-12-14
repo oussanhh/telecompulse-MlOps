@@ -14,7 +14,8 @@ import sys
 from pathlib import Path
 
 # Make project importable when run as a script
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
 
 import mlflow
 import mlflow.sklearn
@@ -31,9 +32,7 @@ def main() -> None:
     mlflow.set_tracking_uri(TRACKING_URI)
     client = mlflow.MlflowClient(tracking_uri=TRACKING_URI)
 
-    explanations_dir = Path(
-        r"C:\Users\User\Desktop\telecom\data\reports\explanations"
-    )
+    explanations_dir = PROJECT_ROOT / "data" / "reports" / "explanations"
     explanations_dir.mkdir(parents=True, exist_ok=True)
 
     summary = []

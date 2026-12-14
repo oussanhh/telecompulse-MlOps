@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: telecompulse
+  labels:
+    name: telecompulse
+    app: telecompulse-morocco

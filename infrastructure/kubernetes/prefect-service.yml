@@ -1,0 +1,16 @@
+# LEGACY / NON ACTIF — Exclu de infrastructure/kubernetes/kustomization.yaml (Lots 5.4+).
+apiVersion: v1
+kind: Service
+metadata:
+  name: prefect-server
+  namespace: telecompulse
+  labels:
+    app: prefect-server
+spec:
+  type: ClusterIP
+  selector:
+    app: prefect-server
+  ports:
+    - port: 4200
+      targetPort: 4200
+      name: http

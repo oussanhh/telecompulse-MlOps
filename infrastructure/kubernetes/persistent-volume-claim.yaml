@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: telecompulse-mlruns-pvc
+  namespace: telecompulse
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: manual
+  volumeName: telecompulse-mlruns-pv
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: telecompulse-mlartifacts-pvc
+  namespace: telecompulse
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: manual
+  volumeName: telecompulse-mlartifacts-pv
+  resources:
+    requests:
+      storage: 512Mi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: telecompulse-data-pvc
+  namespace: telecompulse
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: manual
+  volumeName: telecompulse-data-pv
+  resources:
+    requests:
+      storage: 512Mi

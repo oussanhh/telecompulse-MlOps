@@ -45,6 +45,11 @@ mlartifacts/
 # DVC
 .dvc/cache/
 .dvc/tmp/
+# OAuth tokens and Google credentials — NEVER commit
+.dvc/tmp/gdrive-user-credentials.json
+*gdrive*credentials*.json
+*service_account*.json
+*client_secret*.json
 
 # Jupyter
 .ipynb_checkpoints/
@@ -91,3 +96,10 @@ coverage.xml
 # Temporary
 *.tmp
 *.bak
+
+# Local backups (never commit archives)
+backups/
+
+# Real Kubernetes secrets and generated Kind config (never commit)
+infrastructure/kubernetes/secrets.yaml
+infrastructure/kubernetes/.kind-config.generated.yaml

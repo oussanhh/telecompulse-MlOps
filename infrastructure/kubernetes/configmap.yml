@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: telecompulse-config
+  namespace: telecompulse
+data:
+  APP_ENV: "production"
+  APP_HOST: "0.0.0.0"
+  APP_PORT: "8000"
+  LOG_LEVEL: "INFO"
+  MLFLOW_TRACKING_URI: "sqlite:///mlruns/mlflow.db"
+  MLFLOW_ARTIFACT_ROOT: "./mlartifacts"
+  MLFLOW_EXPERIMENT_NAME: "telecompulse-morocco"
+  DATA_RAW_PATH: "./data/raw"
+  DATA_INTERIM_PATH: "./data/interim"
+  DATA_PROCESSED_PATH: "./data/processed"
+  DATA_REPORTS_PATH: "./data/reports"
+  API_V1_PREFIX: "/api/v1"
+  CORS_ORIGINS: "http://localhost:30080,http://127.0.0.1:30080,http://localhost:3000"

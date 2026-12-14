@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: telecompulse-api
+  namespace: telecompulse
+  labels:
+    app: telecompulse-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: telecompulse-api
+  template:
+    metadata:
+      labels:
+        app: telecompulse-api
+    spec:
+      restartPolicy: Always
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: api
+          image: telecompulse-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: telecompulse-config
+            - secretRef:
+                name: telecompulse-secrets
+                optional: true
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1536Mi"
+          volumeMounts:
+            - name: mlruns
+              mountPath: /app/mlruns
+            - name: mlartifacts
+              mountPath: /app/mlartifacts
+            - name: data
+              mountPath: /app/data
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 12
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+      volumes:
+        - name: mlruns
+          persistentVolumeClaim:
+            claimName: telecompulse-mlruns-pvc
+        - name: mlartifacts
+          persistentVolumeClaim:
+            claimName: telecompulse-mlartifacts-pvc
+        - name: data
+          persistentVolumeClaim:
+            claimName: telecompulse-data-pvc

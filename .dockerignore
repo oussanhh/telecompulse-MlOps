@@ -1,0 +1,51 @@
+# TelecomPulse Morocco — Docker build context exclusions
+
+# Python & virtual environments
+venv/
+.venv/
+env/
+ENV/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Environment & secrets (NEVER bake into image)
+.env
+.env.*
+!.env.example
+
+# Git & DVC internals
+.git/
+.github/
+.dvc/
+.dvcignore
+
+# Persistent runtime data & MLflow store (mounted at runtime via volumes)
+mlruns/
+backend/mlruns/
+mlartifacts/
+data/
+backups/
+
+# Non-backend parts of the repository
+frontend/
+notebooks/
+docs/
+infrastructure/
+
+# IDE, OS & logs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+logs/
+*.tmp
+*.bak

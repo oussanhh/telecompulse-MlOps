@@ -20,8 +20,9 @@ from scipy import stats
 
 # ── Configuration ────────────────────────────────────────────────────────────
 
-RAW_DIR = Path(r"C:\Users\User\Desktop\telecom\data\raw")
-REPORTS_DIR = Path(r"C:\Users\User\Desktop\telecom\data\reports")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+RAW_DIR = PROJECT_ROOT / "data" / "raw"
+REPORTS_DIR = PROJECT_ROOT / "data" / "reports"
 REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
 DATASETS = {
@@ -348,7 +349,7 @@ def run_audit() -> dict:
     full_report = {
         "project": "TelecomPulse Morocco",
         "audit_date": datetime.datetime.now().isoformat(),
-        "raw_data_dir": str(RAW_DIR),
+        "raw_data_dir": RAW_DIR.relative_to(PROJECT_ROOT).as_posix(),
         "datasets": {},
     }
 

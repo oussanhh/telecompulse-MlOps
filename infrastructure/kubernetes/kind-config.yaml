@@ -1,0 +1,19 @@
+# Modèle de configuration Kind pour TelecomPulse Morocco.
+# Les placeholders ${TELECOMPULSE_ROOT} sont résolus dynamiquement depuis
+# la racine du dépôt par infrastructure/kubernetes/deploy_kind.ps1.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: telecompulse-cluster
+nodes:
+  - role: control-plane
+    extraMounts:
+      - hostPath: ${TELECOMPULSE_ROOT}/mlruns
+        containerPath: /mnt/telecompulse/mlruns
+      - hostPath: ${TELECOMPULSE_ROOT}/mlartifacts
+        containerPath: /mnt/telecompulse/mlartifacts
+      - hostPath: ${TELECOMPULSE_ROOT}/data
+        containerPath: /mnt/telecompulse/data
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 30080
+        protocol: TCP

@@ -1,2 +1,4 @@
 /config.local
 /cache
+/tmp/gdrive-user-credentials.json
+/tmp/*.json

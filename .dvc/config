@@ -1,2 +1,7 @@
 [core]
     autostage = true
+    remote = gdrive-storage
+['remote "gdrive-storage"']
+    url = gdrive://1RZRYOX6fFrwARGZzpWm8aVQsYegZmD4S
+    gdrive_acknowledge_abuse = true
+    gdrive_use_service_account = false

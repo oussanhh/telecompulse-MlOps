@@ -1,0 +1,20 @@
+# LEGACY / FUTURE USE — Non utilisé par docker-compose.yml (Lots 5.1–5.4).
+# Conservé comme base si un serveur MLflow distant dédié est activé ultérieurement.
+# TelecomPulse Morocco — Dockerfile for MLflow tracking server
+FROM python:3.12-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir mlflow[sqlstore] pandas
+
+COPY mlruns/ ./mlruns/
+COPY mlartifacts/ ./mlartifacts/
+
+EXPOSE 5000
+
+CMD ["mlflow", "server", \
+    "--backend-store-uri", "sqlite:///mlruns/mlflow.db", \
+    "--default-artifact-root", "/app/mlartifacts", \
+    "--host", "0.0.0.0", \
+    "--port", "5000"]

@@ -1,4 +1,4 @@
-"""
+r"""
 TelecomPulse Morocco — FastAPI application entry point.
 
 Run locally (from the backend/ directory):

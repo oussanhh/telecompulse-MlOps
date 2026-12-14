@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: telecompulse-mlruns-pv
+  labels:
+    app: telecompulse
+    volume: mlruns
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  hostPath:
+    path: /mnt/telecompulse/mlruns
+    type: Directory
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: telecompulse-mlartifacts-pv
+  labels:
+    app: telecompulse
+    volume: mlartifacts
+spec:
+  capacity:
+    storage: 512Mi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  hostPath:
+    path: /mnt/telecompulse/mlartifacts
+    type: Directory
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: telecompulse-data-pv
+  labels:
+    app: telecompulse
+    volume: data
+spec:
+  capacity:
+    storage: 512Mi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  hostPath:
+    path: /mnt/telecompulse/data
+    type: Directory

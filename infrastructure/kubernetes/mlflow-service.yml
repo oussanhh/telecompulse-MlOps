@@ -1,0 +1,16 @@
+# LEGACY / NON ACTIF — Exclu de infrastructure/kubernetes/kustomization.yaml (Lots 5.4+).
+apiVersion: v1
+kind: Service
+metadata:
+  name: mlflow
+  namespace: telecompulse
+  labels:
+    app: mlflow
+spec:
+  type: ClusterIP
+  selector:
+    app: mlflow
+  ports:
+    - port: 5000
+      targetPort: 5000
+      name: http

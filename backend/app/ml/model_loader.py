@@ -136,6 +136,31 @@ def _set_tracking() -> None:
     mlflow.set_tracking_uri(settings.resolved_mlflow_uri)
 
 
+def _load_registered_artifact(name: str, latest: Any) -> Any:
+    """
+    Load a model from the MLflow Model Registry URI.
+    If the Registry SQLite DB stores a host-absolute `file:...mlruns/...` URI
+    from another OS (e.g. Windows -> Linux container), resolve it cleanly
+    against PROJECT_ROOT / 'mlruns' without mutating the Registry DB.
+    """
+    try:
+        return mlflow.sklearn.load_model(f"models:/{name}/{latest.version}")
+    except Exception as primary_exc:
+        source = (getattr(latest, "source", "") or "").replace("\\", "/")
+        marker = "mlruns/"
+        idx = source.find(marker)
+        if idx != -1:
+            rel_path = source[idx + len(marker):]
+            local_dir = PROJECT_ROOT / "mlruns" / rel_path
+            if local_dir.exists():
+                logger.info(
+                    "Resolved cross-host Registry artifact for %s v%s -> %s",
+                    name, latest.version, local_dir,
+                )
+                return mlflow.sklearn.load_model(str(local_dir))
+        raise primary_exc
+
+
 def load_model(target: str, horizon: int) -> tuple[Any, str, str] | None:
     """
     Load the latest registered model for target × horizon.
@@ -155,7 +180,7 @@ def load_model(target: str, horizon: int) -> tuple[Any, str, str] | None:
             logger.warning("No registered model %s", name)
             return None
         latest = max(versions, key=lambda v: int(v.version))
-        model = mlflow.sklearn.load_model(f"models:/{name}/{latest.version}")
+        model = _load_registered_artifact(name, latest)
         selected = latest.tags.get("selected_model", "unknown")
         entry = (model, str(latest.version), selected)
         _model_cache[key] = entry

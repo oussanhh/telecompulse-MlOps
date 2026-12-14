@@ -1,0 +1,21 @@
+# LEGACY / FUTURE USE — Non utilisé par docker-compose.yml (Lots 5.1–5.4).
+# Conservé comme base si un serveur/worker Prefect conteneurisé est activé ultérieurement.
+# TelecomPulse Morocco — Dockerfile for Prefect server and worker
+FROM python:3.12-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir prefect[pydantic] pandas pyyaml scikit-learn mlflow
+
+COPY pipelines/ ./pipelines/
+COPY ml/ ./ml/
+COPY data/ ./data/
+COPY params.yaml ./
+COPY .env.example ./
+
+RUN cp .env.example .env
+
+EXPOSE 4200
+
+CMD ["prefect", "server", "start"]

@@ -1,0 +1,68 @@
+# TelecomPulse Morocco — Docker Compose (Backend FastAPI + Frontend Web Nginx)
+# Start:  docker compose up -d --build
+# Status: docker compose ps
+# Logs:   docker compose logs -f
+# Stop:   docker compose down
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.api
+    image: telecompulse-api:latest
+    container_name: telecompulse-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      APP_HOST: "0.0.0.0"
+      APP_PORT: "8000"
+      MLFLOW_TRACKING_URI: "sqlite:///mlruns/mlflow.db"
+      MLFLOW_ARTIFACT_ROOT: "./mlartifacts"
+    volumes:
+      - ./mlruns:/app/mlruns
+      - ./mlartifacts:/app/mlartifacts
+      - ./data:/app/data
+    networks:
+      - telecompulse-net
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import json, urllib.request; r = urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5); assert r.status == 200 and json.loads(r.read()).get('status') == 'ok'",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 25s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend/web
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+    image: telecompulse-frontend:latest
+    container_name: telecompulse-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - telecompulse-net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/nginx-health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+networks:
+  telecompulse-net:
+    driver: bridge

@@ -1,0 +1,46 @@
+# LEGACY / NON ACTIF — Exclu de infrastructure/kubernetes/kustomization.yaml (Lots 5.4+).
+# Conservé uniquement comme référence ; utilise emptyDir et une image non construite.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mlflow
+  namespace: telecompulse
+  labels:
+    app: mlflow
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mlflow
+  template:
+    metadata:
+      labels:
+        app: mlflow
+    spec:
+      containers:
+        - name: mlflow
+          image: telecompulse/mlflow:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          command:
+            - "mlflow"
+            - "server"
+            - "--backend-store-uri"
+            - "sqlite:///mlruns/mlflow.db"
+            - "--default-artifact-root"
+            - "/app/mlartifacts"
+            - "--host"
+            - "0.0.0.0"
+            - "--port"
+            - "5000"
+          volumeMounts:
+            - name: mlruns
+              mountPath: /app/mlruns
+            - name: mlartifacts
+              mountPath: /app/mlartifacts
+      volumes:
+        - name: mlruns
+          emptyDir: {}
+        - name: mlartifacts
+          emptyDir: {}
