@@ -1,0 +1,1766 @@
+{
+  "project": "TelecomPulse Morocco",
+  "audit_date": "2026-12-08T09:41:38.874359",
+  "raw_data_dir": "data/raw",
+  "datasets": {
+    "plaintes": {
+      "dataset_key": "plaintes",
+      "status": "OK",
+      "file": "plaintes.xlsx",
+      "source_url": "https://data.gov.ma/data/dataset/plaintes-des-consommateurs-2019-2022",
+      "producer": "ANRT",
+      "description": "Plaintes des consommateurs 2019-2026",
+      "audit_date": "2026-12-08T09:41:39.314628",
+      "file_size_bytes": 11466,
+      "sha256": "ffc093a0e85dcfcf2a8fd12338c6e9b935d5a6a7168ad510fd00e19c3612fde1",
+      "sheet_names": [
+        "Plaintes"
+      ],
+      "total_sheets": 1,
+      "sheets": {
+        "Plaintes": {
+          "shape": {
+            "rows": 38,
+            "cols": 8
+          },
+          "duplicates": 0,
+          "duplicate_pct": 0.0,
+          "date_columns_detected": [
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 5",
+            "Unnamed: 6",
+            "Unnamed: 7",
+            "Unnamed: 8"
+          ],
+          "year_range_detected": {},
+          "numeric_columns": [],
+          "potential_period_columns": [
+            "Nombre de plaintes par catégorie des plaignants_Particuliers "
+          ],
+          "operator_columns_detected": [],
+          "strong_correlations": {},
+          "columns": {
+            "A": {
+              "dtype": "object",
+              "total_values": 38,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 38,
+              "unique_pct": 100.0,
+              "sample_values": [
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ]
+            },
+            "Nombre de plaintes par catégorie des plaignants_Particuliers ": {
+              "dtype": "object",
+              "total_values": 38,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 38,
+              "unique_pct": 100.0,
+              "sample_values": [
+                "Nombre de plaintes par catégorie des plaignants_Entreprises/Professionnels",
+                "Nombre de plaintes par catégorie des plaignants_Institutionnels/Associations",
+                "Nombre de plaintes par nature_Qualité de service",
+                "Nombre de plaintes par nature_Portabilité",
+                "Nombre de plaintes par nature_Facturation"
+              ]
+            },
+            "Unnamed: 2": {
+              "dtype": "object",
+              "total_values": 38,
+              "missing": 6,
+              "missing_pct": 15.79,
+              "unique": 20,
+              "unique_pct": 52.63,
+              "sample_values": [
+                "B",
+                7,
+                11,
+                4,
+                9
+              ]
+            },
+            "Unnamed: 3": {
+              "dtype": "object",
+              "total_values": 38,
+              "missing": 6,
+              "missing_pct": 15.79,
+              "unique": 10,
+              "unique_pct": 26.32,
+              "sample_values": [
+                "C",
+                1,
+                1,
+                0,
+                1
+              ]
+            },
+            "Unnamed: 5": {
+              "dtype": "object",
+              "total_values": 38,
+              "missing": 6,
+              "missing_pct": 15.79,
+              "unique": 31,
+              "unique_pct": 81.58,
+              "sample_values": [
+                "D",
+                17,
+                14,
+                6,
+                11
+              ]
+            },
+            "Unnamed: 6": {
+              "dtype": "object",
+              "total_values": 38,
+              "missing": 6,
+              "missing_pct": 15.79,
+              "unique": 26,
+              "unique_pct": 68.42,
+              "sample_values": [
+                "E",
+                12,
+                10,
+                5,
+                6
+              ]
+            },
+            "Unnamed: 7": {
+              "dtype": "object",
+              "total_values": 38,
+              "missing": 6,
+              "missing_pct": 15.79,
+              "unique": 26,
+              "unique_pct": 68.42,
+              "sample_values": [
+                "F",
+                9,
+                11,
+                8,
+                13
+              ]
+            },
+            "Unnamed: 8": {
+              "dtype": "object",
+              "total_values": 38,
+              "missing": 6,
+              "missing_pct": 15.79,
+              "unique": 27,
+              "unique_pct": 71.05,
+              "sample_values": [
+                "G",
+                9,
+                13,
+                12,
+                18
+              ]
+            }
+          },
+          "header_row_used": 0,
+          "raw_column_names": [
+            "A",
+            "Nombre de plaintes par catégorie des plaignants_Particuliers ",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 5",
+            "Unnamed: 6",
+            "Unnamed: 7",
+            "Unnamed: 8"
+          ]
+        }
+      }
+    },
+    "parc_internet": {
+      "dataset_key": "parc_internet",
+      "status": "OK",
+      "file": "parc_internet.xlsx",
+      "source_url": "https://data.gov.ma/data/dataset/parc-de-l-internet-2006-2022",
+      "producer": "ANRT",
+      "description": "Parc de l'Internet 2006-2026",
+      "audit_date": "2026-12-08T09:41:39.438620",
+      "file_size_bytes": 21949,
+      "sha256": "196113aa5ef3add6bb428923630d2ad44b3fac21cfc300315e1c2628d9f0c8ad",
+      "sheet_names": [
+        "Parc_Internet"
+      ],
+      "total_sheets": 1,
+      "sheets": {
+        "Parc_Internet": {
+          "shape": {
+            "rows": 101,
+            "cols": 19
+          },
+          "duplicates": 0,
+          "duplicate_pct": 0.0,
+          "date_columns_detected": [
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5",
+            "Unnamed: 6",
+            "Unnamed: 7",
+            "Unnamed: 8",
+            "Unnamed: 9",
+            "Unnamed: 10",
+            "Unnamed: 11",
+            "Unnamed: 12",
+            "Unnamed: 13",
+            "Unnamed: 14",
+            "Unnamed: 15",
+            "Unnamed: 16",
+            "Unnamed: 17",
+            "Unnamed: 18"
+          ],
+          "year_range_detected": {},
+          "numeric_columns": [],
+          "potential_period_columns": [],
+          "operator_columns_detected": [
+            "Parc Internet ADSL_ITISSALAT AL-MAGHRIB (en milliers)"
+          ],
+          "strong_correlations": {},
+          "columns": {
+            "A": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 101,
+              "unique_pct": 100.0,
+              "sample_values": [
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ]
+            },
+            "Parc Internet ADSL_ITISSALAT AL-MAGHRIB (en milliers)": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 96,
+              "unique_pct": 95.05,
+              "sample_values": [
+                "Parc Internet ADSL_MEDI TELECOM  (en milliers)",
+                "Parc Internet ADSL_WANA CORPORATE  (en milliers)",
+                "Parc Internet ADSL global  (en milliers)",
+                "Parc Internet mobile_ITISSALAT AL-MAGHRIB  (en milliers)",
+                "Parc Internet mobile_MEDI TELECOM  (en milliers)"
+              ]
+            },
+            "Unnamed: 2": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 65,
+              "missing_pct": 64.36,
+              "unique": 20,
+              "unique_pct": 19.8,
+              "sample_values": [
+                "B",
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "Unnamed: 3": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 17,
+              "missing_pct": 16.83,
+              "unique": 30,
+              "unique_pct": 29.7,
+              "sample_values": [
+                "C",
+                4,
+                5,
+                5,
+                5
+              ]
+            },
+            "Unnamed: 4": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 17,
+              "missing_pct": 16.83,
+              "unique": 74,
+              "unique_pct": 73.27,
+              "sample_values": [
+                "D",
+                302,
+                332,
+                348,
+                391
+              ]
+            },
+            "Unnamed: 5": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 26,
+              "missing_pct": 25.74,
+              "unique": 74,
+              "unique_pct": 73.27,
+              "sample_values": [
+                "E",
+                14,
+                17,
+                28,
+                65
+              ]
+            },
+            "Unnamed: 6": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 26,
+              "missing_pct": 25.74,
+              "unique": 75,
+              "unique_pct": 74.26,
+              "sample_values": [
+                "F",
+                28,
+                36,
+                55,
+                63
+              ]
+            },
+            "Unnamed: 7": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 22,
+              "missing_pct": 21.78,
+              "unique": 78,
+              "unique_pct": 77.23,
+              "sample_values": [
+                "G",
+                24,
+                33,
+                43,
+                87
+              ]
+            },
+            "Unnamed: 8": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 22,
+              "missing_pct": 21.78,
+              "unique": 79,
+              "unique_pct": 78.22,
+              "sample_values": [
+                "H",
+                24,
+                33,
+                43,
+                87
+              ]
+            },
+            "Unnamed: 9": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 37,
+              "missing_pct": 36.63,
+              "unique": 62,
+              "unique_pct": 61.39,
+              "sample_values": [
+                "I",
+                1249,
+                1282,
+                1403,
+                1499
+              ]
+            },
+            "Unnamed: 10": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 37,
+              "missing_pct": 36.63,
+              "unique": 64,
+              "unique_pct": 63.37,
+              "sample_values": [
+                "J",
+                407,
+                535,
+                926,
+                1091
+              ]
+            },
+            "Unnamed: 11": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 56,
+              "missing_pct": 55.45,
+              "unique": 45,
+              "unique_pct": 44.55,
+              "sample_values": [
+                "K",
+                2702,
+                3905,
+                5531,
+                7587
+              ]
+            },
+            "Unnamed: 12": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 17,
+              "missing_pct": 16.83,
+              "unique": 5,
+              "unique_pct": 4.95,
+              "sample_values": [
+                "L",
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "Unnamed: 13": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 17,
+              "missing_pct": 16.83,
+              "unique": 47,
+              "unique_pct": 46.53,
+              "sample_values": [
+                "M",
+                13,
+                10,
+                9,
+                9
+              ]
+            },
+            "Unnamed: 14": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 17,
+              "missing_pct": 16.83,
+              "unique": 84,
+              "unique_pct": 83.17,
+              "sample_values": [
+                "N",
+                309,
+                335,
+                351,
+                393
+              ]
+            },
+            "Unnamed: 15": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 26,
+              "missing_pct": 25.74,
+              "unique": 75,
+              "unique_pct": 74.26,
+              "sample_values": [
+                "O",
+                28,
+                36,
+                55,
+                63
+              ]
+            },
+            "Unnamed: 16": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 17,
+              "missing_pct": 16.83,
+              "unique": 81,
+              "unique_pct": 80.2,
+              "sample_values": [
+                "P",
+                7,
+                7,
+                6,
+                6
+              ]
+            },
+            "Unnamed: 17": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 17,
+              "missing_pct": 16.83,
+              "unique": 84,
+              "unique_pct": 83.17,
+              "sample_values": [
+                "Q",
+                316,
+                342,
+                357,
+                400
+              ]
+            },
+            "Unnamed: 18": {
+              "dtype": "object",
+              "total_values": 101,
+              "missing": 36,
+              "missing_pct": 35.64,
+              "unique": 65,
+              "unique_pct": 64.36,
+              "sample_values": [
+                "R",
+                0.0592,
+                0.0682,
+                0.0729,
+                0.0895
+              ]
+            }
+          },
+          "header_row_used": 0,
+          "raw_column_names": [
+            "A",
+            "Parc Internet ADSL_ITISSALAT AL-MAGHRIB (en milliers)",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5",
+            "Unnamed: 6",
+            "Unnamed: 7",
+            "Unnamed: 8",
+            "Unnamed: 9",
+            "Unnamed: 10",
+            "Unnamed: 11",
+            "Unnamed: 12",
+            "Unnamed: 13",
+            "Unnamed: 14",
+            "Unnamed: 15",
+            "Unnamed: 16",
+            "Unnamed: 17",
+            "Unnamed: 18"
+          ]
+        }
+      }
+    },
+    "indicateurs_qos": {
+      "dataset_key": "indicateurs_qos",
+      "status": "OK",
+      "file": "indicateurs_qos.xlsx",
+      "source_url": "https://data.gov.ma/data/dataset/qualite-de-service-des-reseaux-mobiles-des-telecommunications",
+      "producer": "ANRT",
+      "description": "Qualité de service réseaux mobiles 2017-2025",
+      "audit_date": "2026-12-08T09:41:39.465677",
+      "file_size_bytes": 10387,
+      "sha256": "0cf801716f454c643013fa10c15cfeb5bee4b75be517d778a1f60d8a270bd79d",
+      "sheet_names": [
+        "Indicateurs QoS"
+      ],
+      "total_sheets": 1,
+      "sheets": {
+        "Indicateurs QoS": {
+          "shape": {
+            "rows": 19,
+            "cols": 9
+          },
+          "duplicates": 0,
+          "duplicate_pct": 0.0,
+          "date_columns_detected": [
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5",
+            "Unnamed: 6"
+          ],
+          "year_range_detected": {},
+          "numeric_columns": [],
+          "potential_period_columns": [],
+          "operator_columns_detected": [],
+          "strong_correlations": {},
+          "columns": {
+            "Unnamed: 0": {
+              "dtype": "object",
+              "total_values": 19,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 17,
+              "unique_pct": 89.47,
+              "sample_values": [
+                "TR-CN",
+                "TR-CE",
+                "DD-CN",
+                "DD-CE",
+                "DU-CN"
+              ]
+            },
+            "Indicateurs de qualité de service des réseaux mobiles des télécommunications": {
+              "dtype": "object",
+              "total_values": 19,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 18,
+              "unique_pct": 94.74,
+              "sample_values": [
+                "Taux de réussite (en %) des appels voix (Mesuré à l'occasion d'une campagne nationale)",
+                "Taux de réussite (en %) des appels voix (Mesuré à l'occasion des campagnes évènementielles Aid Al-Fitr et/ou Aid Al-Adha)",
+                "Débit moyen de téléchargement Download (en Mb/s) (Mesuré à l'occasion d'une campagne nationale)",
+                "Débit moyen de téléchargement Download (en Mb/s) (Mesuré à l'occasion des campagnes évènementielles Aid Al-Fitr et/ou Aid Al-Adha)",
+                "Débit moyen de chargement Upload (en Mb/s) (Mesuré à l'occasion d'une campagne nationale)"
+              ]
+            },
+            "Unnamed: 2": {
+              "dtype": "object",
+              "total_values": 19,
+              "missing": 9,
+              "missing_pct": 47.37,
+              "unique": 10,
+              "unique_pct": 52.63,
+              "sample_values": [
+                "TR-CE",
+                0.9662,
+                0.9768076388888889,
+                0.9793000000000001,
+                "NM"
+              ]
+            },
+            "Unnamed: 3": {
+              "dtype": "object",
+              "total_values": 19,
+              "missing": 9,
+              "missing_pct": 47.37,
+              "unique": 8,
+              "unique_pct": 42.11,
+              "sample_values": [
+                "DD-CN",
+                6.43,
+                7.16,
+                8.52,
+                44
+              ]
+            },
+            "Unnamed: 4": {
+              "dtype": "object",
+              "total_values": 19,
+              "missing": 9,
+              "missing_pct": 47.37,
+              "unique": 9,
+              "unique_pct": 47.37,
+              "sample_values": [
+                "DD-CE",
+                "NM",
+                8.118500000000001,
+                16.651500000000002,
+                "NM"
+              ]
+            },
+            "Unnamed: 5": {
+              "dtype": "object",
+              "total_values": 19,
+              "missing": 9,
+              "missing_pct": 47.37,
+              "unique": 8,
+              "unique_pct": 42.11,
+              "sample_values": [
+                "DU-CN",
+                5.15,
+                5.39,
+                6.52,
+                21
+              ]
+            },
+            "Unnamed: 6": {
+              "dtype": "object",
+              "total_values": 19,
+              "missing": 9,
+              "missing_pct": 47.37,
+              "unique": 9,
+              "unique_pct": 47.37,
+              "sample_values": [
+                "DU-CE",
+                "NM",
+                6.603,
+                13.839500000000001,
+                "NM"
+              ]
+            },
+            "Unnamed: 7": {
+              "dtype": "object",
+              "total_values": 19,
+              "missing": 9,
+              "missing_pct": 47.37,
+              "unique": 8,
+              "unique_pct": 42.11,
+              "sample_values": [
+                "LM-CN",
+                "NM",
+                "NM",
+                "NM",
+                139
+              ]
+            },
+            "Unnamed: 8": {
+              "dtype": "object",
+              "total_values": 19,
+              "missing": 9,
+              "missing_pct": 47.37,
+              "unique": 6,
+              "unique_pct": 31.58,
+              "sample_values": [
+                "LM-CE",
+                "NM",
+                "NM",
+                "NM",
+                "NM"
+              ]
+            }
+          },
+          "header_row_used": 3,
+          "raw_column_names": [
+            "Unnamed: 0",
+            "Indicateurs de qualité de service des réseaux mobiles des télécommunications",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5",
+            "Unnamed: 6",
+            "Unnamed: 7",
+            "Unnamed: 8"
+          ]
+        }
+      }
+    },
+    "parc_mobile": {
+      "dataset_key": "parc_mobile",
+      "status": "OK",
+      "file": "parc_mobile.xlsx",
+      "source_url": "https://data.gov.ma/data/dataset/parc-de-la-telephonie-mobile-2006-2022",
+      "producer": "ANRT",
+      "description": "Parc de la téléphonie mobile 2006-2026",
+      "audit_date": "2026-12-08T09:41:39.520302",
+      "file_size_bytes": 19681,
+      "sha256": "5713bfaaee617d41b1471aa71738716eed6e87ca844c9c982798f34dd90242c7",
+      "sheet_names": [
+        "Parc_Téléphonie_mobile"
+      ],
+      "total_sheets": 1,
+      "sheets": {
+        "Parc_Téléphonie_mobile": {
+          "shape": {
+            "rows": 97,
+            "cols": 15
+          },
+          "duplicates": 0,
+          "duplicate_pct": 0.0,
+          "date_columns_detected": [
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5",
+            "Unnamed: 6",
+            "Unnamed: 7",
+            "Unnamed: 8",
+            "Unnamed: 9",
+            "Unnamed: 10",
+            "Unnamed: 11",
+            "Unnamed: 12",
+            "Unnamed: 13",
+            "Unnamed: 14"
+          ],
+          "year_range_detected": {},
+          "numeric_columns": [],
+          "potential_period_columns": [],
+          "operator_columns_detected": [
+            "Parc téléphonie mobile postpayé_ITISSALAT AL-MAGHRIB (en milliers)"
+          ],
+          "strong_correlations": {},
+          "columns": {
+            "A": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 97,
+              "unique_pct": 100.0,
+              "sample_values": [
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ]
+            },
+            "Parc téléphonie mobile postpayé_ITISSALAT AL-MAGHRIB (en milliers)": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 97,
+              "unique_pct": 100.0,
+              "sample_values": [
+                "Parc téléphonie mobile postpayé_MEDI TELECOM (en milliers)",
+                "Parc téléphonie mobile postpayé_WANA CORPORATE (en milliers)",
+                "Parc téléphonie mobile postpayé global (en milliers)",
+                "Parc téléphonie mobile prépayé_ITISSALAT AL-MAGHRIB (en milliers)",
+                "Parc téléphonie mobile prépayé_MEDI TELECOM (en milliers)"
+              ]
+            },
+            "Unnamed: 2": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 80,
+              "unique_pct": 82.47,
+              "sample_values": [
+                "B",
+                288,
+                290,
+                292,
+                280
+              ]
+            },
+            "Unnamed: 3": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 23,
+              "missing_pct": 23.71,
+              "unique": 73,
+              "unique_pct": 75.26,
+              "sample_values": [
+                "C",
+                4,
+                11,
+                19,
+                24
+              ]
+            },
+            "Unnamed: 4": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 84,
+              "unique_pct": 86.6,
+              "sample_values": [
+                "D",
+                636,
+                661,
+                680,
+                690
+              ]
+            },
+            "Unnamed: 5": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 82,
+              "unique_pct": 84.54,
+              "sample_values": [
+                "E",
+                8228,
+                8553,
+                10108,
+                10297
+              ]
+            },
+            "Unnamed: 6": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 84,
+              "unique_pct": 86.6,
+              "sample_values": [
+                "F",
+                4040,
+                4030,
+                4111,
+                5018
+              ]
+            },
+            "Unnamed: 7": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 23,
+              "missing_pct": 23.71,
+              "unique": 74,
+              "unique_pct": 76.29,
+              "sample_values": [
+                "G",
+                257,
+                424,
+                502,
+                588
+              ]
+            },
+            "Unnamed: 8": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 84,
+              "unique_pct": 86.6,
+              "sample_values": [
+                "H",
+                12269,
+                12583,
+                14219,
+                15315
+              ]
+            },
+            "Unnamed: 9": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 84,
+              "unique_pct": 86.6,
+              "sample_values": [
+                "I",
+                8576,
+                8924,
+                10496,
+                10707
+              ]
+            },
+            "Unnamed: 10": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 84,
+              "unique_pct": 86.6,
+              "sample_values": [
+                "J",
+                4329,
+                4320,
+                4403,
+                5298
+              ]
+            },
+            "Unnamed: 11": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 23,
+              "missing_pct": 23.71,
+              "unique": 74,
+              "unique_pct": 76.29,
+              "sample_values": [
+                "K",
+                261,
+                435,
+                521,
+                612
+              ]
+            },
+            "Unnamed: 12": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 84,
+              "unique_pct": 86.6,
+              "sample_values": [
+                "L",
+                12904,
+                13244,
+                14900,
+                16005
+              ]
+            },
+            "Unnamed: 13": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 83,
+              "unique_pct": 85.57,
+              "sample_values": [
+                "M",
+                0.43170000000000003,
+                0.44310000000000005,
+                0.4985,
+                0.5354
+              ]
+            },
+            "Unnamed: 14": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 23,
+              "unique_pct": 23.71,
+              "sample_values": [
+                "N",
+                29892,
+                29892,
+                29892,
+                29892
+              ]
+            }
+          },
+          "header_row_used": 0,
+          "raw_column_names": [
+            "A",
+            "Parc téléphonie mobile postpayé_ITISSALAT AL-MAGHRIB (en milliers)",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5",
+            "Unnamed: 6",
+            "Unnamed: 7",
+            "Unnamed: 8",
+            "Unnamed: 9",
+            "Unnamed: 10",
+            "Unnamed: 11",
+            "Unnamed: 12",
+            "Unnamed: 13",
+            "Unnamed: 14"
+          ]
+        }
+      }
+    },
+    "portabilite_mobile": {
+      "dataset_key": "portabilite_mobile",
+      "status": "OK",
+      "file": "portabilite_mobile.xlsx",
+      "source_url": "https://data.gov.ma/data/dataset/portabilites-des-numeros-mobiles-2016-2022",
+      "producer": "ANRT",
+      "description": "Portabilité des numéros mobiles 2016-2026",
+      "audit_date": "2026-12-08T09:41:39.577172",
+      "file_size_bytes": 11185,
+      "sha256": "4464349a91fe4a2cce31e238939dbd4f60a03dc5e4af9865dee291f78e84da0c",
+      "sheet_names": [
+        "Portabilité_mobile"
+      ],
+      "total_sheets": 1,
+      "sheets": {
+        "Portabilité_mobile": {
+          "shape": {
+            "rows": 45,
+            "cols": 3
+          },
+          "duplicates": 0,
+          "duplicate_pct": 0.0,
+          "date_columns_detected": [
+            "A",
+            "Flux de portabilité des numéros mobiles ",
+            "Unnamed: 2"
+          ],
+          "year_range_detected": {},
+          "numeric_columns": [],
+          "potential_period_columns": [],
+          "operator_columns_detected": [],
+          "strong_correlations": {},
+          "columns": {
+            "A": {
+              "dtype": "object",
+              "total_values": 45,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 45,
+              "unique_pct": 100.0,
+              "sample_values": [
+                "B",
+                "Période (à fin)",
+                "T1-2016",
+                "T2-2016",
+                "T3-2016"
+              ]
+            },
+            "Flux de portabilité des numéros mobiles ": {
+              "dtype": "object",
+              "total_values": 45,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 45,
+              "unique_pct": 100.0,
+              "sample_values": [
+                "Demandes abouties de la portabilité des numéros mobiles",
+                "A",
+                289874,
+                314535,
+                334777
+              ]
+            },
+            "Unnamed: 2": {
+              "dtype": "object",
+              "total_values": 45,
+              "missing": 1,
+              "missing_pct": 2.22,
+              "unique": 44,
+              "unique_pct": 97.78,
+              "sample_values": [
+                "B",
+                231082,
+                250360,
+                266149,
+                287848
+              ]
+            }
+          },
+          "header_row_used": 0,
+          "raw_column_names": [
+            "A",
+            "Flux de portabilité des numéros mobiles ",
+            "Unnamed: 2"
+          ]
+        }
+      }
+    },
+    "trafic_voix_sms": {
+      "dataset_key": "trafic_voix_sms",
+      "status": "OK",
+      "file": "trafic_voix_sms.xlsx",
+      "source_url": "https://data.gov.ma/data/dataset/trafic-sortant-de-la-voix-et-des-sms-2006-2022",
+      "producer": "ANRT",
+      "description": "Trafic sortant voix et SMS 2006-2026",
+      "audit_date": "2026-12-08T09:41:39.611957",
+      "file_size_bytes": 12907,
+      "sha256": "2ffd472d68c220b4c4db5cf86454d6f1fa00674336a8ce37f50ef4dcf414f0c3",
+      "sheet_names": [
+        "Trafic Voix_SMS"
+      ],
+      "total_sheets": 1,
+      "sheets": {
+        "Trafic Voix_SMS": {
+          "shape": {
+            "rows": 86,
+            "cols": 4
+          },
+          "duplicates": 0,
+          "duplicate_pct": 0.0,
+          "date_columns_detected": [
+            "A",
+            "Trafic voix sortant du mobile par trimestre (en millions de min)",
+            "Unnamed: 2",
+            "Unnamed: 3"
+          ],
+          "year_range_detected": {},
+          "numeric_columns": [],
+          "potential_period_columns": [
+            "Trafic voix sortant du mobile par trimestre (en millions de min)"
+          ],
+          "operator_columns_detected": [],
+          "strong_correlations": {},
+          "columns": {
+            "A": {
+              "dtype": "object",
+              "total_values": 86,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 86,
+              "unique_pct": 100.0,
+              "sample_values": [
+                "B",
+                "C",
+                "Période (à fin)",
+                "T1-2006",
+                "T2-2006"
+              ]
+            },
+            "Trafic voix sortant du mobile par trimestre (en millions de min)": {
+              "dtype": "object",
+              "total_values": 86,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 86,
+              "unique_pct": 100.0,
+              "sample_values": [
+                "Trafic voix sortant du fixe par trimestre (en millions de min)",
+                "Trafic SMS sortant par trimestre (en millions de SMS)",
+                "A",
+                1229,
+                1429
+              ]
+            },
+            "Unnamed: 2": {
+              "dtype": "object",
+              "total_values": 86,
+              "missing": 2,
+              "missing_pct": 2.33,
+              "unique": 82,
+              "unique_pct": 95.35,
+              "sample_values": [
+                "B",
+                890,
+                915,
+                927,
+                877
+              ]
+            },
+            "Unnamed: 3": {
+              "dtype": "object",
+              "total_values": 86,
+              "missing": 2,
+              "missing_pct": 2.33,
+              "unique": 83,
+              "unique_pct": 96.51,
+              "sample_values": [
+                "C",
+                384,
+                401,
+                339,
+                354
+              ]
+            }
+          },
+          "header_row_used": 0,
+          "raw_column_names": [
+            "A",
+            "Trafic voix sortant du mobile par trimestre (en millions de min)",
+            "Unnamed: 2",
+            "Unnamed: 3"
+          ]
+        }
+      }
+    },
+    "usage_moyen": {
+      "dataset_key": "usage_moyen",
+      "status": "OK",
+      "file": "usage_moyen.xlsx",
+      "source_url": "https://data.gov.ma/data/dataset/usage-moyen-mensuel-sortant-de-la-telephonie-2010-2022",
+      "producer": "ANRT",
+      "description": "Usage moyen mensuel sortant 2010-2026",
+      "audit_date": "2026-12-08T09:41:39.649770",
+      "file_size_bytes": 11961,
+      "sha256": "1631a11a84c1ac54735563404b0f586b93840a53f0dad5c24245f4bbd593cb61",
+      "sheet_names": [
+        "Usage moy"
+      ],
+      "total_sheets": 1,
+      "sheets": {
+        "Usage moy": {
+          "shape": {
+            "rows": 70,
+            "cols": 5
+          },
+          "duplicates": 0,
+          "duplicate_pct": 0.0,
+          "date_columns_detected": [
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4"
+          ],
+          "year_range_detected": {},
+          "numeric_columns": [],
+          "potential_period_columns": [
+            "Usage moyen mensuel sortant par client mobile-Mobile global (en minutes)"
+          ],
+          "operator_columns_detected": [],
+          "strong_correlations": {},
+          "columns": {
+            "A": {
+              "dtype": "object",
+              "total_values": 70,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 70,
+              "unique_pct": 100.0,
+              "sample_values": [
+                "B",
+                "C",
+                "D",
+                "Période (à fin)",
+                "T2-2010"
+              ]
+            },
+            "Usage moyen mensuel sortant par client mobile-Mobile global (en minutes)": {
+              "dtype": "object",
+              "total_values": 70,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 49,
+              "unique_pct": 70.0,
+              "sample_values": [
+                "Usage moyen mensuel sortant par client mobile-Mobile prépayé (en minutes)",
+                "Usage moyen mensuel sortant par client mobile-Mobile postpayé (en minutes)",
+                "Usage moyen mensuel sortant par client fixe (en minutes)",
+                "A",
+                38
+              ]
+            },
+            "Unnamed: 2": {
+              "dtype": "object",
+              "total_values": 70,
+              "missing": 3,
+              "missing_pct": 4.29,
+              "unique": 38,
+              "unique_pct": 54.29,
+              "sample_values": [
+                "B",
+                21,
+                24,
+                25,
+                33
+              ]
+            },
+            "Unnamed: 3": {
+              "dtype": "object",
+              "total_values": 70,
+              "missing": 3,
+              "missing_pct": 4.29,
+              "unique": 61,
+              "unique_pct": 87.14,
+              "sample_values": [
+                "C",
+                430,
+                431,
+                421,
+                492
+              ]
+            },
+            "Unnamed: 4": {
+              "dtype": "object",
+              "total_values": 70,
+              "missing": 3,
+              "missing_pct": 4.29,
+              "unique": 50,
+              "unique_pct": 71.43,
+              "sample_values": [
+                "D",
+                141,
+                137,
+                136,
+                128
+              ]
+            }
+          },
+          "header_row_used": 0,
+          "raw_column_names": [
+            "A",
+            "Usage moyen mensuel sortant par client mobile-Mobile global (en minutes)",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4"
+          ]
+        }
+      }
+    },
+    "arpm_facture": {
+      "dataset_key": "arpm_facture",
+      "status": "OK",
+      "file": "arpm_facture.xlsx",
+      "source_url": "https://data.gov.ma/data/dataset/revenu-moyen-par-minute-de-communication-arpm-facture-internet-2010-2022",
+      "producer": "ANRT",
+      "description": "ARPM et facture Internet 2010-2022",
+      "audit_date": "2026-12-08T09:41:39.680506",
+      "file_size_bytes": 11437,
+      "sha256": "ed90236675a5bdcb20987e838a58ebc2b21365eb11f73dbe7ec00344ac7b4378",
+      "sheet_names": [
+        "ARPM_Facture Internet"
+      ],
+      "total_sheets": 1,
+      "sheets": {
+        "ARPM_Facture Internet": {
+          "shape": {
+            "rows": 66,
+            "cols": 3
+          },
+          "duplicates": 0,
+          "duplicate_pct": 0.0,
+          "date_columns_detected": [
+            "Période (à fin)"
+          ],
+          "year_range_detected": {},
+          "numeric_columns": [
+            "A",
+            "B"
+          ],
+          "potential_period_columns": [
+            "Période (à fin)"
+          ],
+          "operator_columns_detected": [],
+          "strong_correlations": {
+            "A <-> B": 0.897
+          },
+          "columns": {
+            "Période (à fin)": {
+              "dtype": "object",
+              "total_values": 66,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 66,
+              "unique_pct": 100.0,
+              "sample_values": [
+                "T2-2010",
+                "T3-2010",
+                "T4-2010",
+                "T1-2011",
+                "T2-2011"
+              ]
+            },
+            "A": {
+              "dtype": "float64",
+              "total_values": 66,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 29,
+              "unique_pct": 43.94,
+              "sample_values": [
+                1.29,
+                1.17,
+                1.12,
+                0.83,
+                0.78
+              ],
+              "min": 0.17,
+              "max": 1.29,
+              "mean": 0.33833333333333343,
+              "median": 0.22,
+              "std": 0.24960019312944534,
+              "outliers": {
+                "method": "iqr",
+                "count": 11,
+                "pct": 16.67,
+                "lower_bound": 0.0187,
+                "upper_bound": 0.5288,
+                "values": [
+                  1.29,
+                  1.17,
+                  1.12,
+                  0.83,
+                  0.78,
+                  0.76,
+                  0.73,
+                  0.65,
+                  0.62,
+                  0.57
+                ]
+              }
+            },
+            "B": {
+              "dtype": "float64",
+              "total_values": 66,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 36,
+              "unique_pct": 54.55,
+              "sample_values": [
+                108.0,
+                93.0,
+                80.0,
+                83.0,
+                75.0
+              ],
+              "min": 22.0,
+              "max": 108.0,
+              "mean": 37.79090909090909,
+              "median": 32.0,
+              "std": 17.26111438841855,
+              "outliers": {
+                "method": "iqr",
+                "count": 8,
+                "pct": 12.12,
+                "lower_bound": 14.375,
+                "upper_bound": 53.375,
+                "values": [
+                  108.0,
+                  93.0,
+                  80.0,
+                  83.0,
+                  75.0,
+                  72.0,
+                  55.0,
+                  54.0
+                ]
+              }
+            }
+          },
+          "header_row_used": 3,
+          "raw_column_names": [
+            "Période (à fin)",
+            "A",
+            "B"
+          ]
+        }
+      }
+    },
+    "telephonie_fixe": {
+      "dataset_key": "telephonie_fixe",
+      "status": "OK",
+      "file": "telephonie_fixe.xlsx",
+      "source_url": "https://data.gov.ma/data/dataset/parc-de-la-telephonie-fixe-2006-2022",
+      "producer": "ANRT",
+      "description": "Parc de la téléphonie fixe 2006-2026",
+      "audit_date": "2026-12-08T09:41:39.746208",
+      "file_size_bytes": 18275,
+      "sha256": "b902f8912a4dac2c8fe4d0ef56d50ed49c0f19c92943a99d7cdf15cecfc976fe",
+      "sheet_names": [
+        "Parc_Téléphonie_Fixe"
+      ],
+      "total_sheets": 1,
+      "sheets": {
+        "Parc_Téléphonie_Fixe": {
+          "shape": {
+            "rows": 97,
+            "cols": 15
+          },
+          "duplicates": 0,
+          "duplicate_pct": 0.0,
+          "date_columns_detected": [
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5",
+            "Unnamed: 6",
+            "Unnamed: 7",
+            "Unnamed: 8",
+            "Unnamed: 9",
+            "Unnamed: 10",
+            "Unnamed: 11",
+            "Unnamed: 12",
+            "Unnamed: 13",
+            "Unnamed: 14"
+          ],
+          "year_range_detected": {},
+          "numeric_columns": [],
+          "potential_period_columns": [],
+          "operator_columns_detected": [
+            "Population (en milliers)"
+          ],
+          "strong_correlations": {},
+          "columns": {
+            "N": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 97,
+              "unique_pct": 100.0,
+              "sample_values": [
+                "O",
+                "P",
+                "Q",
+                "R",
+                "S"
+              ]
+            },
+            "Population (en milliers)": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 0,
+              "missing_pct": 0.0,
+              "unique": 93,
+              "unique_pct": 95.88,
+              "sample_values": [
+                "Parc fixe résidentiel_ITISSALAT AL-MAGHRIB (en milliers)",
+                "Parc fixe résidentiel_MEDI TELECOM (en milliers)",
+                "Parc fixe résidentiel_WANA CORPORATE (en milliers)",
+                "Parc fixe résidentiel global (en milliers)",
+                "Parc fixe professionnel_ITISSALAT AL-MAGHRIB (en milliers)"
+              ]
+            },
+            "Unnamed: 2": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 61,
+              "missing_pct": 62.89,
+              "unique": 35,
+              "unique_pct": 36.08,
+              "sample_values": [
+                "P",
+                4,
+                5,
+                5,
+                7
+              ]
+            },
+            "Unnamed: 3": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 17,
+              "missing_pct": 17.53,
+              "unique": 74,
+              "unique_pct": 76.29,
+              "sample_values": [
+                "Q",
+                337,
+                657,
+                983,
+                1100
+              ]
+            },
+            "Unnamed: 4": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 82,
+              "unique_pct": 84.54,
+              "sample_values": [
+                "R",
+                876,
+                849,
+                814,
+                813
+              ]
+            },
+            "Unnamed: 5": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 56,
+              "unique_pct": 57.73,
+              "sample_values": [
+                "S",
+                295,
+                299,
+                295,
+                296
+              ]
+            },
+            "Unnamed: 6": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 17,
+              "missing_pct": 17.53,
+              "unique": 67,
+              "unique_pct": 69.07,
+              "sample_values": [
+                "T",
+                3,
+                4,
+                4,
+                5
+              ]
+            },
+            "Unnamed: 7": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 23,
+              "missing_pct": 23.71,
+              "unique": 18,
+              "unique_pct": 18.56,
+              "sample_values": [
+                "U",
+                4,
+                4,
+                6,
+                6
+              ]
+            },
+            "Unnamed: 8": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 70,
+              "unique_pct": 72.16,
+              "sample_values": [
+                "V",
+                295,
+                299,
+                295,
+                296
+              ]
+            },
+            "Unnamed: 9": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 80,
+              "unique_pct": 82.47,
+              "sample_values": [
+                "W",
+                1336,
+                1310,
+                1267,
+                1266
+              ]
+            },
+            "Unnamed: 10": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 17,
+              "missing_pct": 17.53,
+              "unique": 76,
+              "unique_pct": 78.35,
+              "sample_values": [
+                "X",
+                3,
+                4,
+                4,
+                5
+              ]
+            },
+            "Unnamed: 11": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 17,
+              "missing_pct": 17.53,
+              "unique": 74,
+              "unique_pct": 76.29,
+              "sample_values": [
+                "Y",
+                337,
+                657,
+                983,
+                1100
+              ]
+            },
+            "Unnamed: 12": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 81,
+              "unique_pct": 83.51,
+              "sample_values": [
+                "Z",
+                1336,
+                1310,
+                1267,
+                1266
+              ]
+            },
+            "Unnamed: 13": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 79,
+              "unique_pct": 81.44,
+              "sample_values": [
+                "AA",
+                0.0447,
+                0.0438,
+                0.0424,
+                0.0424
+              ]
+            },
+            "Unnamed: 14": {
+              "dtype": "object",
+              "total_values": 97,
+              "missing": 13,
+              "missing_pct": 13.4,
+              "unique": 23,
+              "unique_pct": 23.71,
+              "sample_values": [
+                "N",
+                29892,
+                29892,
+                29892,
+                29892
+              ]
+            }
+          },
+          "header_row_used": 0,
+          "raw_column_names": [
+            "N",
+            "Population (en milliers)",
+            "Unnamed: 2",
+            "Unnamed: 3",
+            "Unnamed: 4",
+            "Unnamed: 5",
+            "Unnamed: 6",
+            "Unnamed: 7",
+            "Unnamed: 8",
+            "Unnamed: 9",
+            "Unnamed: 10",
+            "Unnamed: 11",
+            "Unnamed: 12",
+            "Unnamed: 13",
+            "Unnamed: 14"
+          ]
+        }
+      }
+    }
+  }
+}
