@@ -85,6 +85,7 @@ frontend/.expo/
 
 # Pytest
 .pytest_cache/
+.pytest_tmp/
 htmlcov/
 .coverage
 coverage.xml
